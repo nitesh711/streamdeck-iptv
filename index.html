@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="StreamDeck">
+<meta name="theme-color" content="#0d0a12">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="icon" href="icons/icon-192.png">
+<title>StreamDeck IPTV</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div id="app">
+  <section class="stage" id="stage">
+    <div id="grid" class="grid l1"></div>
+    <div class="pbar">
+      <div class="now" id="now"><span class="logo">▶</span><div><b>Nothing playing</b><small>Pick a channel below</small></div></div>
+      <div class="pacts">
+        <button class="pb" id="bPrev" aria-label="Previous channel"></button>
+        <button class="pb" id="bNext" aria-label="Next channel"></button>
+        <button class="pb" id="bLayout" aria-label="Change layout"></button>
+        <button class="pb" id="bMore" aria-label="More"></button>
+      </div>
+    </div>
+  </section>
+
+  <section class="browse" id="browse">
+    <div class="sbar">
+      <div class="search"><span id="sIcon"></span><input id="q" type="search" placeholder="Search channels" autocomplete="off" autocorrect="off" spellcheck="false"></div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="meta"><span id="count"></span><button class="link" id="bCheck">Check online</button></div>
+    <div class="vlist" id="vlist"><div id="vspace"></div></div>
+  </section>
+
+  <nav class="tabs" id="tabs">
+    <button data-view="all" class="on"><span data-i="tv"></span>Live</button>
+    <button data-view="fav"><span data-i="star"></span>Favourites</button>
+    <button data-view="recent"><span data-i="clock"></span>Recent</button>
+    <button data-sheet="lists"><span data-i="list"></span>Playlists</button>
+    <button data-sheet="settings"><span data-i="gear"></span>Settings</button>
+  </nav>
+</div>
+
+<div class="sheet" id="sheet" hidden><div class="sheetbg"></div><div class="sheetcard" role="dialog" aria-modal="true"><div class="grab"></div><div id="sheetBody"></div></div></div>
+<div class="toasts" id="toasts"></div>
+<div class="osd" id="osd" hidden></div>
+
+<script src="m3u.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
